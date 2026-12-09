@@ -40,7 +40,7 @@ if __name__ == "__main__":
         "submodules",
         "jawm_string@6a3f04c3ea37f3bf12f1aa724e90bda90c7be084",
         "jawm_kallisto@ceaba6c6dbda2079305d865e9f286805f313b60f",
-        "jawm_deseq2@29134c5771161535c2816d0ad7f389fba8826196",
+        "jawm_deseq2@9d933b43fba8a0deaa4b23f51a8da1c609acefdd",
         "jawm_genomes@c03d80e52718c051df86356f5ff3a1a9f152bdef",
         "jawm_featurecounts@934695ceed652b9163f36aa41c15a20aed626cab",
         "jawm_fastqc@1e729d1cf8d27e1c05a4b445bf5d2a20bf2f97f3",
