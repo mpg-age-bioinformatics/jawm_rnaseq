@@ -4,13 +4,14 @@
   automated_mount: False
   environment_apptainer: { "-B":"/nexus:/nexus" }
   manager: slurm
-  manager_slurm: { "-p":"cluster,dedicated" }
-  # before_script: "module load apptainer"
-  # manager_slurm: {"--ntasks-per-core":"2", "-p":"general,small" }
+  # manager_slurm: { "-p":"cluster,dedicated" }
+  before_script: "module load apptainer"
+  manager_slurm: {"--ntasks-per-core":"2", "-p":"general,small" }
   parallel: True
 
 - includes:
-    - .submodules/*/yaml/nexus.apptainer.yaml
+    - ./nexus.apptainer.yaml
+    # - .submodules/*/yaml/nexus.apptainer.yaml
   # var:
   #   geo: GSE141097 
     # groups:

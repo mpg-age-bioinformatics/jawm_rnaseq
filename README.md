@@ -97,3 +97,22 @@ Without an external file, existing checksum reports are skipped on resume.
 With an external file, checksums are always verified. Missing inputs fail the
 job; the report is published only after all files have been hashed and verified.
 SRA downloads skip this checksum step because the SRA tools already verify them.
+
+
+## Exported workflow tag provenance
+
+JAWM writes `.jawm-source.json` in the exported workflow
+folder. The JSON stamp records schema version 1, repository URL (without HTTPS
+credentials), requested ref (such as `last-tag`), resolved ref (the actual tag),
+ref type and exact commit. Keep this file when copying a run's
+`jawm_rnaseq/` snapshot to another machine or packing it with `studio-pack rnaseq`.
+A separate `.commit` file is no longer required. The packer/importer validate the
+JSON commit and ref fields and preserve them for the app UI
+and re-export. No `.git`, CLI log or submodule content is required to read the tag.
+
+`last-tag` chooses the most recently created tag; `latest-tag` chooses the highest
+version-like tag. A tag is recorded only when the selected ref is a tag. Multiple
+tags can share a commit, so `.commit` alone cannot recover which tag was requested.
+Existing run folders without the JSON stamp retain their commit-only provenance.
+Install the updated JAWM package on the machine running the analysis to generate
+new stamps. The workflow itself does not need to parse or generate this file.
