@@ -2,5 +2,9 @@
   name: preprocess
   conainer: /nexus/posix0/MAGE-flaski/service/images/jawm/agepy-9acb5de.sif
 
+- scope: process
+  name: raw_md5sums
+  conainer: /nexus/posix0/MAGE-flaski/service/images/jawm/python-3.12-slim.sif
+
 - includes:
     - ../.submodules/*/yaml/nexus.apptainer.yaml
