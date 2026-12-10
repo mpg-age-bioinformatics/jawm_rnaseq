@@ -665,7 +665,7 @@ def add_rep_suffix(groups):
 
 groups = "{{groups}}".replace("\\x01", "" )
 groups = groups.strip().strip(";")
-groups = re.sub(r'\s*([;])\s*', r'\\1', groups)
+groups = ";".join(field.strip() for field in groups.split(";"))
 groups = [s.split(";") for s in groups.split("\\n")]
 groups = pd.DataFrame(groups, columns=["file_1", "file_2", "group"])
 groups["group"] = groups["group"].apply(lambda x: age.safe_filename(x))
